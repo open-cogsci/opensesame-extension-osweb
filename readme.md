@@ -1,6 +1,6 @@
 # OSWeb extension for OpenSesame
 
-Copyright 2018 - 2025 Sebastiaan Mathôt (@smathot)
+Copyright 2018 - 2026 Sebastiaan Mathôt (@smathot)
 
 
 ## About
@@ -18,6 +18,8 @@ This OpenSesame extension allows you to run OpenSesame experiments in a browser 
 ```
 pip install opensesame-extension-osweb
 ```
+
+Either `javascripthon` from `metapensiero.js` (only Python <= 3.13) or `pscript` is required for converting Python expressions to JavaScript.
 
 
 ## License

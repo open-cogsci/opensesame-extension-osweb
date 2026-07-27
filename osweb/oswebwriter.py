@@ -19,7 +19,12 @@ along with OpenSesame.  If not, see <http://www.gnu.org/licenses/>.
 from libopensesame.py3compat import *
 from libopensesame.osexpfile import OSExpWriter
 from libopensesame.oslogging import oslogger
-from metapensiero.pj.__main__ import transform_string as py2js
+try:
+    # Has broken in Python 3.14 and is not maintained anymore
+    from metapensiero.pj.__main__ import transform_string as py2js
+except ImportError:
+    # pscript should be a drop-in replacement
+    from pscript import py2js
 from .oswebexceptions import PythonToJavaScriptError, OSWebCompatibilityError
 import re
 
