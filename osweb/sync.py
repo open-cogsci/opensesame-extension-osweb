@@ -194,7 +194,7 @@ def upload(exp, jatos_info, callback=None, **jzip_kwargs):
         except Exception as e:
             raise JZIPUploadError(f'Failed to connect to server: \n\n{e}')
     path.unlink()
-    if response.status_code == 200:
+    if response.status_code in (200, 201):
         oslogger.debug('succesfully published')
         return exp.var.jatos_uuid
     if response.status_code == 401:
