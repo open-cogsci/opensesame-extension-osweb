@@ -55,13 +55,14 @@ class OSWebWriter(OSExpWriter):
         py_cond = self._exp.syntax.compile_cond(cond, bytecode=False)
         # JavaScript uses vars as opposed to var for the var_store object
         py_cond = RE_VAR.sub('vars.', py_cond)
-        # The last two characters are ;\n, which are not valid in some
-        # contexts and we therefore strip them off
         try:
-            js_cond = py2js(py_cond)[:-2]
-        except Exception as e:
+            js_cond = py2js(py_cond)
+        except Exception:
             raise PythonToJavaScriptError(
                 f'Failed to convert {cond} to JavaScript')
+        # The last two characters are ;\n, which are not valid in some
+        # contexts and we therefore strip them off
+        js_cond = js_cond.removesuffix('\n').removesuffix(';')
         if escape:
             js_cond = js_cond.replace('"', r'\"')
         return js_cond
