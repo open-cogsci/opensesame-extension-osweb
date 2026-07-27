@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "opensesame-extension-osweb"
-version = "2.2.9.2"
+version = "2.2.9.3"
 description = "Extensions and plugins for OpenSesame to run experiments in a browser using OSWeb"
 authors = ["Sebastiaan Mathôt <s.mathot@cogsci.nl>"]
 readme = "readme.md"

@@ -23,8 +23,9 @@ try:
     # Has broken in Python 3.14 and is not maintained anymore
     from metapensiero.pj.__main__ import transform_string as py2js
 except ImportError:
-    # pscript should be a drop-in replacement
-    from pscript import py2js
+    # We now have a custom py2js implementation. Eventually, we'll move to 
+    # using this exclusively, but for now it's a fallback.
+    from osweb.py2js import py2js
 from .oswebexceptions import PythonToJavaScriptError, OSWebCompatibilityError
 import re
 
