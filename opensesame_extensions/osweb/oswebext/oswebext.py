@@ -89,10 +89,21 @@ class Oswebext(BaseExtension):
         self.add_action(file_menu, action_open_jatos, -4, False, False)
         self.add_action(file_menu, action_publish_jatos, -4, False, True)
         
-    def provide_runner(self):
+    def provide_experiment_run_handler(self):
+        """Overrides interactive execution only for OSWeb experiments.
+
+        Returns
+        -------
+        callable or NoneType
+            The browser launcher for OSWeb experiments, or None for other
+            experiments so that OpenSesame uses its default JupyterConsole
+            runner.
+        """
         if self.experiment.var.canvas_backend == 'osweb':
-            from .osweb_runner import OSWebRunner
-            return OSWebRunner
+            # The signature already matches the run settings supplied by the
+            # main window: fullscreen, subject_nr, and logfile.
+            return self.event_osweb_run
+        return None
         
     def provide_item_supported(self, experiment, item_type):
         if self.experiment.var.canvas_backend != 'osweb':
